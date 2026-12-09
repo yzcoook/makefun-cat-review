@@ -8,6 +8,9 @@ import os
 
 LINE = "You traded naps, sunlight, and a perfectly good box for a glowing rectangle that has never once petted you back."
 
+# The gate requires one line of 1-199 characters: refuse to write anything else.
+assert "\n" not in LINE and 1 <= len(LINE) <= 199, "entry line must be a single line of 1-199 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
